@@ -15,6 +15,7 @@ import {
   formatAbv,
   getCan,
   getCategory,
+  getSegment,
   hasText,
   toPlainText,
 } from "@/app/lib/beer";
@@ -52,6 +53,7 @@ const getData = cache(async (slug: string): Promise<PageData> => {
       percentage,
       style,
       category,
+      segment,
       link,
       bgColor,
       ingredients,
@@ -162,6 +164,7 @@ export default async function BeveragePage({
   const can = getCan(data.can);
   const theme = buildTheme(data.bgColor, data.labelMeta?.palette, can.color);
   const category = getCategory(data.category);
+  const segment = data.segment ? getSegment(data.segment) : null;
   const style = data.style?.trim() || null;
   const abv = data.percentage ?? null;
   const hasStory = hasText(data.description);
@@ -235,6 +238,7 @@ export default async function BeveragePage({
                 <h1 className={styles.title}>{data.title}</h1>
                 <ul className={styles.heroMeta}>
                   <li>{category}</li>
+                  {segment ? <li>{segment}</li> : null}
                   {abv != null ? <li>{formatAbv(abv)} % vol</li> : null}
                   <li>{can.volume}</li>
                 </ul>
@@ -316,6 +320,12 @@ export default async function BeveragePage({
                         <dd>{style}</dd>
                       </div>
                     ) : null}
+                    {segment ? (
+                      <div>
+                        <dt>Segment</dt>
+                        <dd>{segment}</dd>
+                      </div>
+                    ) : null}
                     <div>
                       <dt>{abv != null ? "Storlek" : "Burk"}</dt>
                       <dd>{abv != null ? can.volume : can.description}</dd>
@@ -375,6 +385,12 @@ export default async function BeveragePage({
                     <div>
                       <dt>Stil</dt>
                       <dd>{style}</dd>
+                    </div>
+                  ) : null}
+                  {segment ? (
+                    <div>
+                      <dt>Segment</dt>
+                      <dd>{segment}</dd>
                     </div>
                   ) : null}
                   {abv != null ? (

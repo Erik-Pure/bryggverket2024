@@ -44,6 +44,7 @@ export interface beverage {
   percentage?: number;
   style?: string;
   category: string;
+  segment?: string;
   link?: string;
   bgColor?: string;
 }
