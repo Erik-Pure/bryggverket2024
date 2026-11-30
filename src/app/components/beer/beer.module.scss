@@ -215,21 +215,41 @@ $desktop: 900px;
   @include eyebrow;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 0;
+  align-items: center;
+  /* Tighter tracking and size on mobile so Typ · Segment · ABV · Storlek
+     usually fit one line; trailing dividers avoid a leading "|" on wrap. */
+  gap: 6px 0;
   margin: 22px 0 0;
   padding: 0;
   list-style: none;
-  font-size: 0.82rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
 
-  li + li {
-    margin-left: 16px;
-    padding-left: 16px;
-    border-left: 2px solid var(--beer-line);
+  li {
+    display: inline-flex;
+    align-items: center;
+
+    &:not(:last-child)::after {
+      content: "";
+      width: 2px;
+      height: 0.85em;
+      margin-left: 10px;
+      margin-right: 10px;
+      background: var(--beer-line);
+      flex-shrink: 0;
+    }
   }
 
   @media (min-width: $desktop) {
+    gap: 8px 0;
     margin-top: 32px;
     font-size: 0.95rem;
+    letter-spacing: 0.2em;
+
+    li:not(:last-child)::after {
+      margin-left: 16px;
+      margin-right: 16px;
+    }
   }
 }
 
